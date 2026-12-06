@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omar Bel-housseine (omaro-101) — Cybersecurity & Systems Engineer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            void: '#0d1117',
+            surface: '#161b22',
+            surfaceHover: '#1f2631',
+            borderDark: '#30363d',
+            draculaPurple: '#bd93f9',
+            draculaGreen: '#50fa7b',
+            draculaCyan: '#8be9fd',
+            draculaPink: '#ff79c6',
+            draculaYellow: '#f1fa8c',
+            draculaOrange: '#ffb86c',
+            draculaRed: '#ff5555',
+            draculaComment: '#6272a4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0d1117;
+      color: #e6edf3;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle cyber grid background */
+    .bg-cyber-grid {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(48, 54, 61, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 54, 61, 0.28) 1px, transparent 1px);
+    }
+
+    /* Glowing accents */
+    .glow-purple {
+      box-shadow: 0 0 25px rgba(189, 147, 249, 0.14);
+    }
+    .glow-green {
+      box-shadow: 0 0 20px rgba(80, 250, 123, 0.14);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 20px rgba(139, 233, 253, 0.14);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bd93f9;
+    }
+
+    /* Blinking cursor */
+    .cursor-blink {
+      animation: blink 1.1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Scanline subtle overlay for terminal */
+    .terminal-scanline {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.22) 50%
+      );
+      background-size: 100% 4px;
+    }
+  </style>
+</head>
+<body class="bg-void text-slate-200 antialiased selection:bg-draculaPurple/30 selection:text-draculaCyan">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="flex items-center gap-3 bg-surface border border-draculaGreen/60 text-slate-100 px-4 py-3 rounded-xl shadow-2xl glow-green font-mono text-xs sm:text-sm">
+      <i class="fa-solid fa-shield-check text-draculaGreen text-base"></i>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-void/85 border-b border-borderDark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Handle -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-surface border border-draculaPurple/50 flex items-center justify-center text-draculaPurple font-mono font-bold text-sm group-hover:border-draculaGreen group-hover:text-draculaGreen transition-colors">
+          &gt;_
+        </div>
+        <div class="flex flex-col">
+          <span class="font-mono font-bold text-sm sm:text-base text-white tracking-tight">omaro-101</span>
+          <span class="font-mono text-[11px] text-draculaComment hidden sm:inline">sec@fssm-uca:~</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-mono">
+        <a href="#projects" class="text-slate-300 hover:text-draculaCyan transition-colors"><span class="text-draculaPurple">01.</span> Projects</a>
+        <a href="#arsenal" class="text-slate-300 hover:text-draculaCyan transition-colors"><span class="text-draculaPurple">02.</span> Arsenal & Labs</a>
+        <a href="#timeline" class="text-slate-300 hover:text-draculaCyan transition-colors"><span class="text-draculaPurple">03.</span> Education & Club</a>
+        <a href="#terminal-ctf" class="text-slate-300 hover:text-draculaGreen transition-colors"><span class="text-draculaGreen">04.</span> Interactive CLI</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openDossierModal()" class="px-3 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark hover:border-draculaPurple text-xs font-mono text-slate-200 transition-all flex items-center gap-2">
+          <i class="fa-solid fa-file-shield text-draculaPurple"></i>
+          <span>Dossier / CV</span>
+        </button>
+        <a href="https://github.com/omaro-101" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-draculaPurple/15 hover:bg-draculaPurple/25 border border-draculaPurple/60 text-xs font-mono text-draculaPurple font-semibold transition-all flex items-center gap-2">
+          <i class="fa-brands fa-github text-sm"></i>
+          <span class="hidden sm:inline">@omaro-101</span>
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-surface border border-borderDark text-slate-300 hover:text-white">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-borderDark px-4 py-4 space-y-3 font-mono text-sm">
+      <a href="#projects" class="block py-1.5 text-slate-300 hover:text-draculaCyan"><span class="text-draculaPurple">01.</span> Engineering & Security Projects</a>
+      <a href="#arsenal" class="block py-1.5 text-slate-300 hover:text-draculaCyan"><span class="text-draculaPurple">02.</span> Technical Arsenal & Labs</a>
+      <a href="#timeline" class="block py-1.5 text-slate-300 hover:text-draculaCyan"><span class="text-draculaPurple">03.</span> Education & Leadership</a>
+      <a href="#terminal-ctf" class="block py-1.5 text-draculaGreen hover:underline"><span class="text-draculaGreen">04.</span> Interactive CLI & CTF</a>
+      <a href="#contact" class="block py-1.5 text-slate-300 hover:text-draculaCyan"><span class="text-draculaPurple">05.</span> Connect</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="bg-cyber-grid">
+
+    <!-- 1. HERO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Column: Identity & Pitch -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-draculaGreen/40 text-xs font-mono text-draculaGreen">
+            <span class="w-2 h-2 rounded-full bg-draculaGreen animate-pulse"></span>
+            <span>M1 CDIN @ FSSM — Université Cadi Ayyad</span>
+            <span class="text-borderDark">|</span>
+            <span class="text-draculaCyan"><i class="fa-solid fa-location-dot mr-1"></i>Marrakech, MA</span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-mono text-sm sm:text-base text-draculaPurple">
+              $ id -un &rarr; <span class="text-draculaCyan font-semibold">omaro-101</span>
+            </p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Omar <span class="text-transparent bg-clip-text bg-gradient-to-r from-draculaPurple via-draculaCyan to-draculaGreen">Bel-housseine</span>
+            </h1>
+            <h2 class="text-lg sm:text-xl font-medium text-slate-300 leading-snug pt-1">
+              Cybersecurity Engineer &amp; Defensive Systems Architect
+            </h2>
+          </div>
+
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Pursuing a Master's in <span class="text-slate-200 font-medium">Cybersécurité et Défense des Infrastructures Numériques (CDIN)</span> at Faculté des Sciences Semlalia Marrakech. Originally from <span class="text-draculaCyan">Kalaat M'Gouna (Dadès Valley)</span>, I engineer fail-closed software, hardware-backed cryptographic authenticators, and resilient network defense infrastructures.
+          </p>
+
+          <!-- Quick Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="px-5 py-3 rounded-xl bg-draculaPurple text-void font-semibold text-sm hover:bg-draculaPurple/90 transition-all flex items-center gap-2 shadow-lg shadow-draculaPurple/20">
+              <i class="fa-solid fa-terminal"></i>
+              <span>Explore Security Builds</span>
+            </a>
+
+            <a href="https://github.com/omaro-101" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-surface hover:bg-surfaceHover border border-borderDark hover:border-draculaCyan text-slate-200 font-mono text-sm transition-all flex items-center gap-2">
+              <i class="fa-brands fa-github text-draculaCyan"></i>
+              <span>github.com/omaro-101</span>
+            </a>
+
+            <button onclick="openDossierModal()" class="px-4 py-3 rounded-xl bg-surface hover:bg-surfaceHover border border-borderDark hover:border-draculaGreen text-slate-200 font-mono text-sm transition-all flex items-center gap-2">
+              <i class="fa-solid fa-id-card text-draculaGreen"></i>
+              <span>Executive Summary</span>
+            </button>
+
+            <button onclick="copyText('https://github.com/omaro-101', 'GitHub profile URL copied to clipboard!')" class="p-3 rounded-xl bg-surface hover:bg-surfaceHover border border-borderDark text-slate-400 hover:text-draculaYellow transition-all" title="Copy GitHub URL">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+
+          <!-- Core Focus Badges -->
+          <div class="pt-2 flex flex-wrap gap-2 text-xs font-mono text-slate-400">
+            <span class="px-2.5 py-1 rounded-md bg-surface/90 border border-borderDark text-draculaCyan">#HardwareCrypto</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface/90 border border-borderDark text-draculaGreen">#FailClosedEngineering</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface/90 border border-borderDark text-draculaPurple">#ISO14229_UDS</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface/90 border border-borderDark text-draculaYellow">#Kerberos_KDC</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface/90 border border-borderDark text-draculaPink">#DefenseInDepth</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Terminal Status Widget -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-surface border border-borderDark shadow-2xl glow-purple overflow-hidden">
+            <!-- Window Header -->
+            <div class="px-4 py-3 bg-[#12161d] border-b border-borderDark flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-draculaRed/90"></span>
+                <span class="w-3 h-3 rounded-full bg-draculaYellow/90"></span>
+                <span class="w-3 h-3 rounded-full bg-draculaGreen/90"></span>
+              </div>
+              <span class="font-mono text-xs text-draculaComment">omaro-101@fssm-sec-lab: ~</span>
+              <button onclick="cycleHeroTelemetry()" class="text-xs font-mono text-draculaCyan hover:underline" title="Refresh live status probe">
+                <i class="fa-solid fa-rotate"></i> probe
+              </button>
+            </div>
+
+            <!-- Terminal Body -->
+            <div class="p-5 font-mono text-xs sm:text-sm space-y-3.5 terminal-scanline">
+              <div>
+                <div class="text-draculaGreen">$ whoami --verbose</div>
+                <div class="text-slate-300 mt-1 pl-2 border-l-2 border-draculaPurple/60">
+                  Omar Bel-housseine (<span class="text-draculaCyan">omaro-101</span>)<br/>
+                  <span class="text-slate-400">Origin:</span> Kalaat M'Gouna, Dadès Valley &rarr; Marrakech
+                </div>
+              </div>
+
+              <div>
+                <div class="text-draculaGreen">$ systemctl status mission.service</div>
+                <div class="mt-1 pl-2 border-l-2 border-draculaGreen/60 space-y-1 text-slate-300">
+                  <div><span class="text-draculaGreen">● active (running)</span> — M1 CDIN @ FSSM, UCA</div>
+                  <div><span class="text-draculaPurple">├─ Leadership:</span> Founding Organizer, FSSM Cybersecurity Club</div>
+                  <div><span class="text-draculaCyan">├─ Research:</span> Embedded Crypto, UDS Hardware Dongles, Fail-Closed Sec</div>
+                  <div><span class="text-draculaYellow">└─ Availability:</span> Open to Cybersecurity Internships &amp; Research</div>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-draculaGreen">$ cat /etc/sec-posture.conf</div>
+                <div id="hero-telemetry-box" class="mt-1.5 p-3 rounded-lg bg-void/90 border border-borderDark text-xs text-slate-300 space-y-1">
+                  <div class="flex justify-between">
+                    <span class="text-draculaComment">DEFAULT_POLICY:</span>
+                    <span class="text-draculaGreen font-semibold">DENY_ALL / FAIL_CLOSED</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-draculaComment">AUTH_MECHANISM:</span>
+                    <span class="text-draculaCyan">MIT Kerberos + HW Challenge-Response</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-draculaComment">LANGUAGES:</span>
+                    <span class="text-slate-200">EN (Fluent) | FR (Fluent) | DE (A2+)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-1 flex items-center justify-between text-xs">
+                <span class="text-draculaPurple">omaro-101@fssm:~$ <span class="text-white">./launch_cli.sh</span><span class="cursor-blink text-draculaGreen">▋</span></span>
+                <a href="#terminal-ctf" class="px-2.5 py-1 rounded bg-draculaGreen/15 border border-draculaGreen/40 text-draculaGreen hover:bg-draculaGreen/25 transition-colors">
+                  Open Interactive Shell &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. FEATURED ENGINEERING & SECURITY PROJECTS -->
+    <section id="projects" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-borderDark/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs sm:text-sm text-draculaPurple uppercase tracking-wider mb-1">01 // Engineered Systems &amp; Research</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Featured Security &amp; Systems Projects</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+            From hardware-enforced automotive diagnostic dongles and Kerberos-authenticated microcontrollers to fail-closed Python audit frameworks.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div id="project-filters" class="flex flex-wrap gap-2 font-mono text-xs">
+          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg bg-draculaPurple text-void font-semibold transition-all">
+            All (6)
+          </button>
+          <button data-filter="hardware-crypto" class="filter-btn px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-slate-300 transition-all">
+            Hardware &amp; Crypto
+          </button>
+          <button data-filter="devsecops" class="filter-btn px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-slate-300 transition-all">
+            Defensive DevSecOps
+          </button>
+          <button data-filter="network-iot" class="filter-btn px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-slate-300 transition-all">
+            Network &amp; IoT
+          </button>
+          <button data-filter="systems-cpp" class="filter-btn px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-slate-300 transition-all">
+            Systems &amp; C++
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS from Omar's real project catalog -->
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL ARSENAL & LAB INFRASTRUCTURE -->
+    <section id="arsenal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-borderDark/80">
+      <div class="mb-10">
+        <p class="font-mono text-xs sm:text-sm text-draculaCyan uppercase tracking-wider mb-1">02 // Capabilities &amp; Virtualized Range</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Technical Arsenal &amp; Lab Infrastructure</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+          Hands-on operational stack across offensive/defensive security governance, enterprise firewalling, GNS3 routing topologies, and bare-metal/embedded systems.
+        </p>
+      </div>
+
+      <!-- Interactive Domain Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs sm:text-sm" id="arsenal-tabs">
+        <button data-tab="all" class="arsenal-tab active px-4 py-2.5 rounded-xl bg-draculaCyan/20 border border-draculaCyan text-draculaCyan font-semibold transition-all">
+          <i class="fa-solid fa-layer-group mr-1.5"></i>Full Stack Matrix
+        </button>
+        <button data-tab="governance" class="arsenal-tab px-4 py-2.5 rounded-xl bg-surface border border-borderDark text-slate-300 hover:border-draculaPurple transition-all">
+          <i class="fa-solid fa-shield-halved mr-1.5 text-draculaPurple"></i>Defensive Security &amp; Governance
+        </button>
+        <button data-tab="netlab" class="arsenal-tab px-4 py-2.5 rounded-xl bg-surface border border-borderDark text-slate-300 hover:border-draculaGreen transition-all">
+          <i class="fa-solid fa-network-wired mr-1.5 text-draculaGreen"></i>Network &amp; Virtualization Labs
+        </button>
+        <button data-tab="languages" class="arsenal-tab px-4 py-2.5 rounded-xl bg-surface border border-borderDark text-slate-300 hover:border-draculaYellow transition-all">
+          <i class="fa-solid fa-code mr-1.5 text-draculaYellow"></i>Languages &amp; Systems
+        </button>
+        <button data-tab="embedded" class="arsenal-tab px-4 py-2.5 rounded-xl bg-surface border border-borderDark text-slate-300 hover:border-draculaPink transition-all">
+          <i class="fa-solid fa-microchip mr-1.5 text-draculaPink"></i>Embedded, IoT &amp; OS
+        </button>
+      </div>
+
+      <!-- Arsenal Cards Container -->
+      <div id="arsenal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- 4. EDUCATION, LEADERSHIP & LANGUAGES TIMELINE -->
+    <section id="timeline" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-borderDark/80">
+      <div class="mb-10">
+        <p class="font-mono text-xs sm:text-sm text-draculaGreen uppercase tracking-wider mb-1">03 // Academic Foundation &amp; Community</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Education, Leadership &amp; Languages</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left 8 Cols: Timeline -->
+        <div class="lg:col-span-8 space-y-6">
+          
+          <!-- Item 1: Master's -->
+          <div class="relative pl-8 before:content-[''] before:absolute before:left-3 before:top-2 before:bottom-0 before:w-0.5 before:bg-borderDark">
+            <div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-void border-2 border-draculaPurple flex items-center justify-center">
+              <span class="w-2 h-2 rounded-full bg-draculaPurple"></span>
+            </div>
+            <div class="p-6 rounded-2xl bg-surface border border-borderDark hover:border-draculaPurple/60 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-draculaPurple/15 text-draculaPurple font-mono text-xs font-semibold">2026 – Present</span>
+                <span class="font-mono text-xs text-slate-400"><i class="fa-solid fa-university mr-1 text-draculaCyan"></i>FSSM, Université Cadi Ayyad (UCA)</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                Master's in Cybersécurité et Défense des Infrastructures Numériques (CDIN)
+              </h3>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Specializing in critical infrastructure protection, applied cryptography, incident response (NIST SP 800-61 R2), risk analysis (EBIOS RM), network intrusion detection/prevention, and secure systems engineering in Marrakech.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 2: FSSM Cybersecurity Club -->
+          <div class="relative pl-8 before:content-[''] before:absolute before:left-3 before:top-2 before:bottom-0 before:w-0.5 before:bg-borderDark">
+            <div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-void border-2 border-draculaGreen flex items-center justify-center">
+              <span class="w-2 h-2 rounded-full bg-draculaGreen"></span>
+            </div>
+            <div class="p-6 rounded-2xl bg-surface border border-borderDark hover:border-draculaGreen/60 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-draculaGreen/15 text-draculaGreen font-mono text-xs font-semibold">Leadership &amp; CTF Architecture</span>
+                <span class="font-mono text-xs text-slate-400"><i class="fa-solid fa-flag mr-1 text-draculaGreen"></i>Faculté des Sciences Semlalia</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                Founding Organizer — FSSM Cybersecurity Club
+              </h3>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Drafting governing statutes, designing structured hands-on technical tracks, and authoring university Capture The Flag (CTF) challenges across <span class="text-slate-200 font-mono text-xs">OSINT</span>, <span class="text-slate-200 font-mono text-xs">Digital Forensics</span>, <span class="text-slate-200 font-mono text-xs">Steganography</span>, and <span class="text-slate-200 font-mono text-xs">AI Security</span>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Item 3: Licence -->
+          <div class="relative pl-8">
+            <div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-void border-2 border-draculaCyan flex items-center justify-center">
+              <span class="w-2 h-2 rounded-full bg-draculaCyan"></span>
+            </div>
+            <div class="p-6 rounded-2xl bg-surface border border-borderDark hover:border-draculaCyan/60 transition-all">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-draculaCyan/15 text-draculaCyan font-mono text-xs font-semibold">Graduated 2026</span>
+                <span class="font-mono text-xs text-slate-400"><i class="fa-solid fa-graduation-cap mr-1 text-draculaCyan"></i>FSSM, Université Cadi Ayyad (UCA)</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">
+                Licence in Computer Science (Cybersecurity Specialization)
+              </h3>
+              <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Built a strong theoretical and practical foundation in systems programming (C/C++), operating systems, relational databases, network protocols, and defensive security fundamentals.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 4 Cols: Languages & Heritage Card -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark space-y-5">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-language text-draculaCyan text-xl"></i>
+              <h3 class="text-lg font-bold text-white">Languages</h3>
+            </div>
+
+            <div class="space-y-4 font-mono text-sm">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-white font-semibold">English</span>
+                  <span class="text-draculaGreen text-xs">Fluent / Technical</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-void overflow-hidden border border-borderDark">
+                  <div class="h-full bg-draculaGreen rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-white font-semibold">French</span>
+                  <span class="text-draculaCyan text-xs">Fluent / Academic</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-void overflow-hidden border border-borderDark">
+                  <div class="h-full bg-draculaCyan rounded-full" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-white font-semibold">German</span>
+                  <span class="text-draculaYellow text-xs">Conversational (A2+)</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-void overflow-hidden border border-borderDark">
+                  <div class="h-full bg-draculaYellow rounded-full" style="width: 48%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Roots & Engineering Philosophy -->
+          <div class="p-6 rounded-2xl bg-surface border border-borderDark space-y-3">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-mountain-sun text-draculaOrange text-lg"></i>
+              <h3 class="text-lg font-bold text-white">Dadès &rarr; Marrakech</h3>
+            </div>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Originally from <span class="text-slate-200 font-medium">Kalaat M'Gouna</span> in Morocco's Dadès Valley, now based in <span class="text-slate-200 font-medium">Marrakech</span>. My engineering approach combines low-level hardware rigor with resilient fail-closed software design.
+            </p>
+            <div class="pt-2 border-t border-borderDark font-mono text-xs text-draculaComment">
+              "Security is not an afterthought patch; it is an invariant enforced at the hardware and protocol boundary."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE TERMINAL / CTF CHALLENGE EASTER EGG -->
+    <section id="terminal-ctf" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-borderDark/80">
+      <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs sm:text-sm text-draculaGreen uppercase tracking-wider mb-1">04 // Interactive Shell &amp; Mini-CTF</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Omar's Interactive Security Console</h2>
+          <p class="text-slate-400 text-sm mt-1">
+            Query projects, inspect lab stacks, or solve the hidden flag challenge right in your browser.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button onclick="runQuickCommand('help')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-draculaCyan">help</button>
+          <button onclick="runQuickCommand('projects')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-draculaPurple">projects</button>
+          <button onclick="runQuickCommand('skills')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-draculaGreen">skills</button>
+          <button onclick="runQuickCommand('club')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-draculaYellow">club</button>
+          <button onclick="runQuickCommand('flag')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-draculaPink/50 text-draculaPink">flag</button>
+        </div>
+      </div>
+
+      <!-- Terminal Emulator Box -->
+      <div class="rounded-2xl bg-[#090d12] border border-borderDark shadow-2xl overflow-hidden">
+        <!-- Titlebar -->
+        <div class="px-4 py-2.5 bg-surface border-b border-borderDark flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-draculaRed"></span>
+            <span class="w-3 h-3 rounded-full bg-draculaYellow"></span>
+            <span class="w-3 h-3 rounded-full bg-draculaGreen"></span>
+            <span class="ml-2 font-mono text-xs text-slate-400">bash — omaro-101@cdin-shell (fail-closed mode)</span>
+          </div>
+          <button onclick="clearTerminal()" class="text-xs font-mono text-draculaComment hover:text-slate-200">
+            clear
+          </button>
+        </div>
+
+        <!-- Output Log -->
+        <div id="cli-output" class="p-4 sm:p-6 h-80 overflow-y-auto font-mono text-xs sm:text-sm space-y-2.5 text-slate-300">
+          <div class="text-draculaCyan">Welcome to Omar Bel-housseine's Interactive Portfolio Shell v2.6.0</div>
+          <div class="text-slate-400">Type <span class="text-draculaGreen font-semibold">help</span> to list available commands, or try <span class="text-draculaPink font-semibold">flag</span> for a quick CTF challenge.</div>
+        </div>
+
+        <!-- Command Input Form -->
+        <form id="cli-form" class="px-4 sm:px-6 py-3 bg-surface/70 border-t border-borderDark flex items-center gap-2 font-mono text-xs sm:text-sm">
+          <span class="text-draculaGreen font-semibold shrink-0">guest@omaro-101:~$</span>
+          <input 
+            id="cli-input" 
+            type="text" 
+            autocomplete="off" 
+            spellcheck="false"
+            placeholder="Enter command (help, projects, skills, club, github, flag, decode <hex>)..."
+            class="w-full bg-transparent text-white focus:outline-none placeholder:text-draculaComment"
+          />
+          <button type="submit" class="px-3 py-1 rounded bg-draculaPurple/20 border border-draculaPurple/50 text-draculaPurple hover:bg-draculaPurple/30 text-xs">
+            Exec
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & COLLABORATION SECTION -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-borderDark/80">
+      <div class="rounded-3xl bg-gradient-to-br from-surface via-surface to-[#1b1629] border border-borderDark p-6 sm:p-10 lg:p-12 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block px-3 py-1 rounded-full bg-draculaPurple/15 border border-draculaPurple/40 text-draculaPurple font-mono text-xs">
+              05 // Secure Handshake &amp; Collaboration
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white">
+              Let's build resilient systems together.
+            </h2>
+            <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
+              Interested in cybersecurity research, defensive architecture, hardware-backed authentication, or FSSM Cybersecurity Club collaborations? Connect directly via GitHub or generate an encrypted message payload / vCard below.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs sm:text-sm">
+              <a href="https://github.com/omaro-101" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-draculaGreen text-void font-bold hover:bg-draculaGreen/90 transition-all flex items-center gap-2">
+                <i class="fa-brands fa-github text-base"></i>
+                <span>github.com/omaro-101</span>
+              </a>
+
+              <button onclick="copyText('omaro-101', 'GitHub handle @omaro-101 copied!')" class="px-4 py-3 rounded-xl bg-void border border-borderDark hover:border-draculaCyan text-slate-200 transition-all flex items-center gap-2">
+                <i class="fa-regular fa-copy text-draculaCyan"></i>
+                <span>Handle: @omaro-101</span>
+              </button>
+
+              <button onclick="downloadVCard()" class="px-4 py-3 rounded-xl bg-void border border-borderDark hover:border-draculaPurple text-slate-200 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-address-card text-draculaPurple"></i>
+                <span>Download Contact (.vcf)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Quick Message Formatter (No fake email needed) -->
+          <div class="lg:col-span-5">
+            <div class="p-5 rounded-2xl bg-void/90 border border-borderDark space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs text-draculaCyan font-semibold">
+                  <i class="fa-solid fa-paper-plane mr-1.5"></i>Compose Outreach Brief
+                </span>
+                <span class="font-mono text-[11px] text-draculaComment">Ready for GitHub / LinkedIn</span>
+              </div>
+
+              <input id="msg-sender" type="text" placeholder="Your Name / Organization" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderDark text-xs sm:text-sm text-white focus:outline-none focus:border-draculaPurple" />
+              
+              <select id="msg-topic" class="w-full px-3 py-2 rounded-lg bg-surface border border-borderDark text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-draculaPurple">
+                <option value="Cybersecurity Internship / Research Opportunity">Topic: Cybersecurity Internship / Research</option>
+                <option value="Hardware Security / UDS / Kerberos Collaboration">Topic: Hardware Security &amp; Cryptography</option>
+                <option value="FSSM Cybersecurity Club / CTF Partnership">Topic: FSSM Cybersecurity Club / CTF</option>
+                <option value="Systems & C++ Engineering Inquiry">Topic: Systems &amp; C++ Engineering</option>
+              </select>
+
+              <textarea id="msg-body" rows="3" placeholder="Write a brief note for Omar..." class="w-full px-3 py-2 rounded-lg bg-surface border border-borderDark text-xs sm:text-sm text-white focus:outline-none focus:border-draculaPurple"></textarea>
+
+              <div class="flex items-center gap-2">
+                <button onclick="copyFormattedMessage()" class="w-full py-2.5 px-4 rounded-lg bg-draculaPurple/20 hover:bg-draculaPurple/30 border border-draculaPurple text-draculaPurple font-mono text-xs font-semibold transition-all">
+                  <i class="fa-solid fa-clipboard-check mr-1.5"></i>Copy Formatted Brief
+                </button>
+                <a href="https://github.com/omaro-101" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderDark text-slate-300 font-mono text-xs shrink-0" title="Open GitHub Profile">
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-borderDark bg-surface/50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+      <div>
+        &copy; 2026 <span class="text-white font-semibold">Omar Bel-housseine</span> (<span class="text-draculaCyan">omaro-101</span>) &mdash; Built with fail-closed precision.
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Marrakech &bull; Kalaat M'Gouna</span>
+        <a href="https://github.com/omaro-101" target="_blank" rel="noopener noreferrer" class="text-draculaPurple hover:text-draculaGreen transition-colors">
+          <i class="fa-brands fa-github mr-1"></i>GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT ARCHITECTURE INSPECTOR MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-2xl bg-surface border border-draculaPurple/60 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 bg-[#12161d] border-b border-borderDark flex items-center justify-between">
+        <div class="flex items-center gap-2 font-mono text-xs text-draculaCyan">
+          <i class="fa-solid fa-microchip"></i>
+          <span id="modal-category">SYSTEM ARCHITECTURE BRIEF</span>
+        </div>
+        <button onclick="closeProjectModal()" class="text-slate-400 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white"></h3>
+          <span id="modal-year" class="px-2.5 py-1 rounded bg-void border border-borderDark font-mono text-xs text-draculaGreen"></span>
+        </div>
+        <p id="modal-desc" class="text-sm sm:text-base text-slate-300 leading-relaxed"></p>
+        
+        <div class="p-4 rounded-xl bg-void border border-borderDark space-y-2">
+          <h4 class="font-mono text-xs text-draculaPurple uppercase tracking-wider">Security Controls &amp; Engineering Highlights</h4>
+          <ul id="modal-highlights" class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-5"></ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs text-draculaComment uppercase mb-2">Technologies &amp; Protocols</h4>
+          <div id="modal-tags" class="flex flex-wrap gap-2 font-mono text-xs"></div>
+        </div>
+
+        <div id="modal-repo-container" class="pt-3 border-t border-borderDark flex justify-end gap-3">
+          <!-- Repo link injected if available -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE SUMMARY / CV DOSSIER MODAL -->
+  <div id="dossier-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-3xl rounded-2xl bg-surface border border-draculaGreen/60 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-[#12161d] border-b border-borderDark flex items-center justify-between">
+        <div class="flex items-center gap-2 font-mono text-xs text-draculaGreen">
+          <i class="fa-solid fa-file-shield"></i>
+          <span>EXECUTIVE_DOSSIER // OMAR_BEL-HOUSSEINE.MD</span>
+        </div>
+        <button onclick="closeDossierModal()" class="text-slate-400 hover:text-white p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto text-sm text-slate-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-borderDark">
+          <div>
+            <h3 class="text-2xl font-bold text-white">Omar Bel-housseine</h3>
+            <p class="text-draculaCyan font-mono text-xs mt-0.5">GitHub: github.com/omaro-101 &bull; Marrakech, Morocco</p>
+            <p class="text-slate-400 text-xs mt-1">M1 Student in Cybersécurité et Défense des Infrastructures Numériques (CDIN) — FSSM, UCA</p>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="copyDossierMarkdown()" class="px-3.5 py-2 rounded-lg bg-draculaGreen text-void font-mono text-xs font-bold hover:bg-draculaGreen/90 transition-all">
+              <i class="fa-regular fa-copy mr-1"></i>Copy Markdown CV
+            </button>
+            <button onclick="downloadMarkdownCV()" class="px-3.5 py-2 rounded-lg bg-void border border-borderDark hover:border-draculaCyan text-slate-200 font-mono text-xs transition-all">
+              <i class="fa-solid fa-download mr-1"></i>Download .md
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-void border border-borderDark">
+            <h4 class="font-mono text-xs text-draculaPurple font-bold mb-2">EDUCATION &amp; LEADERSHIP</h4>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li><strong class="text-white">M1 CDIN (2026–Present):</strong> Faculté des Sciences Semlalia Marrakech (UCA).</li>
+              <li><strong class="text-white">Licence CS — Cybersecurity (2026):</strong> FSSM, Université Cadi Ayyad.</li>
+              <li><strong class="text-white">Founding Organizer:</strong> FSSM Cybersecurity Club (Statutes, Tracks, CTF design).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-void border border-borderDark">
+            <h4 class="font-mono text-xs text-draculaCyan font-bold mb-2">CORE TECHNICAL FOCUS</h4>
+            <ul class="space-y-2 text-xs text-slate-300">
+              <li><strong class="text-white">Hardware &amp; Crypto:</strong> ISO 14229 (UDS) Dongles, MIT Kerberos KDC, GnuPG, ESP32.</li>
+              <li><strong class="text-white">Defensive DevSecOps:</strong> Fail-closed Python auditing, session isolation, RBAC.</li>
+              <li><strong class="text-white">Network &amp; SOC Labs:</strong> pfSense (Snort/Suricata), GNS3, Velociraptor, OSSIM, AIDE.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-void border border-borderDark">
+          <h4 class="font-mono text-xs text-draculaYellow font-bold mb-2">KEY PROJECTS</h4>
+          <ul class="space-y-1.5 text-xs text-slate-300">
+            <li>&bull; <strong>ISO 14229 (UDS) Hardware Dongle &amp; Secure Diagnostic Activator</strong> (ESP32 + C++/WinUI 3)</li>
+            <li>&bull; <strong>Kerberos-Authenticated Encrypted Messaging System</strong> (ESP32-D + C++ on Ubuntu 24.04 + MIT KDC)</li>
+            <li>&bull; <strong>Cyberlab — Fail-Closed Python Security Audit Suite</strong> (github.com/omaro-101/Cyberlab)</li>
+            <li>&bull; <strong>IoT Datacenter Access Control &amp; Incident Response</strong> (ESP32, RFID, MQTTS, Node-RED)</li>
+            <li>&bull; <strong>Secure File Management Web Application</strong> (github.com/omaro-101/file-management-)</li>
+            <li>&bull; <strong>Trayl Dades &lt;=&gt; Kech</strong> (2D C++/SFML Custom-Engine Platformer)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    // =========================================================================
+    // 1. REAL PROJECT DATA CATALOG (NO PLACEHOLDERS)
+    // =========================================================================
+    const PROJECTS = [
+      {
+        id: 'uds-dongle',
+        title: 'ISO 14229 (UDS) Hardware Dongle & Secure Diagnostic Activator',
+        year: 'Aug 2026',
+        category: 'hardware-crypto',
+        categoryLabel: 'Hardware & Crypto',
+        accent: 'draculaPurple',
+        icon: 'fa-solid fa-key',
+        summary: 'ESP32 firmware + C++/WinUI 3 host application enforcing node-locked hardware licensing, cryptographic challenge-response authentication, and anti-tamper diagnostic access.',
+        highlights: [
+          'Implements Unified Diagnostic Services (ISO 14229 / UDS) SecurityAccess (0x27) seed-and-key cryptographic challenge-response handshake.',
+          'Node-locked hardware binding ties diagnostic session activation strictly to physical ESP32 token possession.',
+          'Modern native Windows host interface engineered in C++ with WinUI 3 / Windows App SDK featuring anti-tamper state verification.'
+        ],
+        tags: ['ISO 14229 (UDS)', 'ESP32 Firmware', 'C++', 'WinUI 3', 'Challenge-Response', 'Anti-Tamper'],
+        repoUrl: null
+      },
+      {
+        id: 'kerberos-esp32',
+        title: 'Kerberos-Authenticated Encrypted Messaging System',
+        year: 'Aug 2026',
+        category: 'hardware-crypto',
+        categoryLabel: 'Hardware & Crypto',
+        accent: 'draculaCyan',
+        icon: 'fa-solid fa-ticket',
+        summary: 'End-to-end encrypted client-server messaging prototype bridging an ESP32-D microcontroller with a C++ server on Ubuntu 24.04 authenticated via a live MIT Kerberos KDC.',
+        highlights: [
+          'Integrates constrained ESP32-D microcontroller endpoints into an enterprise-grade MIT Kerberos Key Distribution Center (KDC) realm.',
+          'Eliminates hardcoded static credentials via ticket-granting service authentication and mutual session key derivation.',
+          'High-concurrency C++ server daemon running on Ubuntu 24.04 enforcing encrypted payload framing and replay protection.'
+        ],
+        tags: ['MIT Kerberos KDC', 'ESP32-D', 'C++', 'Ubuntu 24.04', 'E2EE', 'Network Auth'],
+        repoUrl: null
+      },
+      {
+        id: 'cyberlab-audit',
+        title: 'Cyberlab — Fail-Closed Python Security Audit Suite',
+        year: '2026',
+        category: 'devsecops',
+        categoryLabel: 'Defensive DevSecOps',
+        accent: 'draculaGreen',
+        icon: 'fa-solid fa-shield-virus',
+        summary: 'Security auditing and remediation framework using Python unittest to detect and patch session isolation flaws, default-allow authorization bypasses, fail-open timeout exceptions, and mutable state leaks.',
+        highlights: [
+          'Automated regression test harness built on Python unittest to systematically expose fail-open exception paths.',
+          'Detects and remediates default-allow authorization logic, cross-session state contamination, and mutable default argument leaks.',
+          'Enforces strict fail-closed defensive invariants so timeout or parsing errors always default to access denial.'
+        ],
+        tags: ['Python', 'unittest', 'Fail-Closed Design', 'Session Isolation', 'AppSec Auditing'],
+        repoUrl: 'https://github.com/omaro-101/Cyberlab'
+      },
+      {
+        id: 'iot-datacenter',
+        title: 'IoT Datacenter Access Control & Incident Response Prototype',
+        year: '2026',
+        category: 'network-iot',
+        categoryLabel: 'Network & IoT',
+        accent: 'draculaYellow',
+        icon: 'fa-solid fa-server',
+        summary: 'Multi-sensor physical security system using ESP32, MFRC522 RFID authentication, DHT11/gas/current/water sensors, MQTTS encrypted transport, and a real-time Node-RED incident dashboard.',
+        highlights: [
+          'Enforces physical badge access control at datacenter racks via MFRC522 RFID UID verification on ESP32.',
+          'Continuous environmental & anomaly telemetry (DHT11 thermal/humidity, gas leak, current draw, water intrusion) transmitted exclusively over TLS-encrypted MQTTS.',
+          'Real-time Node-RED SOC/NOC incident response dashboard triggering automated alerts on unauthorized access or physical hazards.'
+        ],
+        tags: ['ESP32', 'MFRC522 RFID', 'MQTTS (TLS)', 'Node-RED', 'Physical Security', 'Multi-Sensor'],
+        repoUrl: null
+      },
+      {
+        id: 'secure-file-mgmt',
+        title: 'Secure File Management Web Application',
+        year: '2026',
+        category: 'devsecops',
+        categoryLabel: 'Defensive DevSecOps',
+        accent: 'draculaPink',
+        icon: 'fa-solid fa-folder-closed',
+        summary: 'Role-based encrypted file storage and access control web application built with Python and MySQL.',
+        highlights: [
+          'Implements granular Role-Based Access Control (RBAC) separating administrative privileges from standard user vaults.',
+          'Protects stored documents at rest with cryptographic encryption and parameterized MySQL queries to prevent SQL injection.',
+          'Enforces strict server-side path validation and authenticated download authorization checks.'
+        ],
+        tags: ['Python', 'MySQL', 'RBAC', 'File Encryption', 'Secure Web App'],
+        repoUrl: 'https://github.com/omaro-101/file-management-'
+      },
+      {
+        id: 'trayl-dades-kech',
+        title: 'Trayl Dades <=> Kech (2D C++/SFML Game)',
+        year: '2026',
+        category: 'systems-cpp',
+        categoryLabel: 'Systems & C++',
+        accent: 'draculaOrange',
+        icon: 'fa-solid fa-gamepad',
+        summary: 'Custom-engine 2D side-scrolling platformer built from scratch in C++ and SFML featuring frame-rate-independent physics, custom collision detection, and stylized artwork inspired by Marrakech and the Dadès Gorges.',
+        highlights: [
+          'Zero-dependency custom 2D game loop and entity state architecture written from scratch in modern C++ and SFML.',
+          'Deterministic delta-time physics integration and custom AABB collision resolution.',
+          'Original visual direction bridging the red-earth Kasbahs of Marrakech with the dramatic canyon cliffs of the Dadès Gorges.'
+        ],
+        tags: ['C++', 'SFML', 'Custom Engine', 'Delta-Time Physics', 'Collision Detection'],
+        repoUrl: null
+      }
+    ];
+
+    // =========================================================================
+    // 2. TECHNICAL ARSENAL DATA
+    // =========================================================================
+    const ARSENAL = [
+      {
+        domain: 'governance',
+        title: 'Defensive Security & Governance',
+        icon: 'fa-solid fa-shield-halved',
+        color: 'draculaPurple',
+        description: 'Risk management, incident response frameworks, offensive validation, and applied cryptographic protocols.',
+        items: [
+          'Penetration Testing',
+          'Digital Forensics',
+          'EBIOS RM (Risk Manager)',
+          'PSSI Governance',
+          'NIST SP 800-61 R2',
+          'GnuPG (PGP)',
+          'MIT Kerberos',
+          'ISO 14229 (UDS)'
+        ]
+      },
+      {
+        domain: 'netlab',
+        title: 'Network Defense & SOC Monitoring',
+        icon: 'fa-solid fa-radar',
+        color: 'draculaGreen',
+        description: 'Perimeter firewalling, intrusion detection/prevention, endpoint forensics, and SIEM correlation.',
+        items: [
+          'pfSense CE 2.7.2',
+          'Snort IDS/IPS',
+          'Suricata IDS/IPS',
+          'Netfilter / iptables',
+          'OSSIM (SIEM)',
+          'Nagios',
+          'Velociraptor DFIR',
+          'AIDE (File Integrity)'
+        ]
+      },
+      {
+        domain: 'netlab',
+        title: 'Virtualization & Cloud Infrastructure',
+        icon: 'fa-solid fa-network-wired',
+        color: 'draculaCyan',
+        description: 'Enterprise network emulation, Cisco routing/switching topologies, and private cloud hypervisors.',
+        items: [
+          'GNS3 Network Lab',
+          'Cisco c7200 Routers',
+          'Cisco IOSvL2 Switches',
+          'OpenStack / MicroStack',
+          'VMware Workstation',
+          'VLAN & ACL Segmentation'
+        ]
+      },
+      {
+        domain: 'languages',
+        title: 'Languages & Systems Engineering',
+        icon: 'fa-solid fa-code',
+        color: 'draculaYellow',
+        description: 'Low-level memory-aware systems development, native Windows GUI apps, scripting, and formal technical typesetting.',
+        items: [
+          'Python',
+          'C',
+          'C++',
+          'WinUI 3 / Windows App SDK',
+          'SFML',
+          'Java',
+          'SQL (MySQL)',
+          'Bash Scripting',
+          'LaTeX'
+        ]
+      },
+      {
+        domain: 'embedded',
+        title: 'Embedded Security & IoT',
+        icon: 'fa-solid fa-microchip',
+        color: 'draculaPink',
+        description: 'Microcontroller firmware, RFID physical access control, encrypted telemetry, and visual automation flows.',
+        items: [
+          'ESP32 / ESP32-D',
+          'ESP32-CAM',
+          'Arduino Uno',
+          'MFRC522 RFID',
+          'MQTTS (TLS)',
+          'Node-RED'
+        ]
+      },
+      {
+        domain: 'embedded',
+        title: 'Operating Environments',
+        icon: 'fa-brands fa-linux',
+        color: 'draculaOrange',
+        description: 'Hardened Linux workstations, offensive security distributions, and native Windows development environments.',
+        items: [
+          'Debian 13 (Trixie)',
+          'Ubuntu 24.04 LTS',
+          'Kali Linux',
+          'Windows 11'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. RENDER PROJECTS & FILTERING
+    // =========================================================================
+    const projectsGrid = document.getElementById('projects-grid');
+
+    function renderProjects(filter = 'all') {
+      const filtered = filter === 'all' 
+        ? PROJECTS 
+        : PROJECTS.filter(p => p.category === filter);
+
+      projectsGrid.innerHTML = filtered.map(project => `
+        <article class="group rounded-2xl bg-surface border border-borderDark hover:border-${project.accent}/70 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
+          <div>
+            <!-- Header -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-${project.accent}/15 text-${project.accent} font-mono text-xs font-medium">
+                <i class="${project.icon}"></i>
+                ${project.categoryLabel}
+              </span>
+              <span class="font-mono text-xs text-draculaComment">${project.year}</span>
+            </div>
+
+            <!-- Title & Summary -->
+            <h3 class="text-lg font-bold text-white group-hover:text-${project.accent} transition-colors leading-snug mb-2.5">
+              ${project.title}
+            </h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              ${project.summary}
+            </p>
+          </div>
+
+          <!-- Footer Tags & Actions -->
+          <div class="space-y-4 pt-3 border-t border-borderDark/70">
+            <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+              ${project.tags.map(tag => `
+                <span class="px-2 py-0.5 rounded bg-void border border-borderDark text-slate-300">${tag}</span>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button onclick="openProjectModal('${project.id}')" class="text-xs font-mono text-draculaCyan hover:underline flex items-center gap-1.5">
+                <i class="fa-solid fa-diagram-project"></i>
+                <span>Inspect Architecture</span>
+              </button>
+
+              ${project.repoUrl ? `
+                <a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-void hover:bg-surfaceHover border border-borderDark hover:border-draculaGreen text-xs font-mono text-draculaGreen flex items-center gap-1.5 transition-colors">
+                  <i class="fa-brands fa-github"></i>
+                  <span>Source</span>
+                </a>
+              ` : `
+                <span class="text-[11px] font-mono text-draculaComment flex items-center gap-1">
+                  <i class="fa-solid fa-lock text-[10px]"></i> Research Prototype
+                </span>
+              `}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter click handlers
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'bg-draculaPurple', 'text-void', 'font-semibold');
+          b.classList.add('bg-surface', 'border', 'border-borderDark', 'text-slate-300');
+        });
+        btn.classList.add('active', 'bg-draculaPurple', 'text-void', 'font-semibold');
+        btn.classList.remove('bg-surface', 'border', 'border-borderDark', 'text-slate-300');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // =========================================================================
+    // 4. RENDER TECHNICAL ARSENAL & TABS
+    // =========================================================================
+    const arsenalGrid = document.getElementById('arsenal-grid');
+
+    function renderArsenal(tab = 'all') {
+      const filtered = tab === 'all'
+        ? ARSENAL
+        : ARSENAL.filter(a => a.domain === tab);
+
+      arsenalGrid.innerHTML = filtered.map(card => `
+        <div class="rounded-2xl bg-surface border border-borderDark hover:border-${card.color}/60 p-6 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl bg-${card.color}/15 border border-${card.color}/40 flex items-center justify-center text-${card.color}">
+                <i class="${card.icon} text-lg"></i>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-white leading-tight">${card.title}</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 mb-4 leading-relaxed">
+              ${card.description}
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs pt-3 border-t border-borderDark/70">
+            ${card.items.map(item => `
+              <span class="px-2.5 py-1 rounded-md bg-void border border-borderDark text-slate-200 hover:border-${card.color}/60 transition-colors">
+                ${item}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.arsenal-tab').forEach(tabBtn => {
+      tabBtn.addEventListener('click', () => {
+        document.querySelectorAll('.arsenal-tab').forEach(t => {
+          t.classList.remove('active', 'bg-draculaCyan/20', 'border-draculaCyan', 'text-draculaCyan', 'font-semibold');
+          t.classList.add('bg-surface', 'border-borderDark', 'text-slate-300');
+        });
+        tabBtn.classList.add('active', 'bg-draculaCyan/20', 'border-draculaCyan', 'text-draculaCyan', 'font-semibold');
+        tabBtn.classList.remove('bg-surface', 'border-borderDark', 'text-slate-300');
+        renderArsenal(tabBtn.dataset.tab);
+      });
+    });
+
+    // =========================================================================
+    // 5. HERO TELEMETRY PROBE ROTATOR
+    // =========================================================================
+    const telemetrySnapshots = [
+      `
+        <div class="flex justify-between"><span class="text-draculaComment">DEFAULT_POLICY:</span><span class="text-draculaGreen font-semibold">DENY_ALL / FAIL_CLOSED</span></div>
+        <div class="flex justify-between"><span class="text-draculaComment">AUTH_MECHANISM:</span><span class="text-draculaCyan">MIT Kerberos + HW Challenge-Response</span></div>
+        <div class="flex justify-between"><span class="text-draculaComment">LANGUAGES:</span><span class="text-slate-200">EN (Fluent) | FR (Fluent) | DE (A2+)</span></div>
+      `,
+      `
+        <div class="flex justify-between"><span class="text-draculaComment">ACTIVE_LAB_NODE:</span><span class="text-draculaPurple font-semibold">pfSense 2.7.2 + Suricata + GNS3</span></div>
+        <div class="flex justify-between"><span class="text-draculaComment">DFIR_TELEMETRY:</span><span class="text-draculaGreen">Velociraptor + OSSIM + AIDE</span></div>
+        <div class="flex justify-between"><span class="text-draculaComment">HOST_OS_MATRIX:</span><span class="text-slate-200">Debian 13 | Ubuntu 24.04 | Kali</span></div>
+      `,
+      `
+        <div class="flex justify-between"><span class="text-draculaComment">HARDWARE_TOKEN:</span><span class="text-draculaCyan font-semibold">ESP32 ISO 14229 (UDS) Dongle</span></div>
+        <div class="flex justify-between"><span class="text-draculaComment">IOT_TRANSPORT:</span><span class="text-draculaYellow">MQTTS (TLS) + MFRC522 RFID</span></div>
+        <div class="flex justify-between"><span class="text-draculaComment">CLUB_TRACKS:</span><span class="text-slate-200">OSINT | Forensics | Stego | AI Sec</span></div>
+      `
+    ];
+    let telemetryIndex = 0;
+
+    function cycleHeroTelemetry() {
+      telemetryIndex = (telemetryIndex + 1) % telemetrySnapshots.length;
+      const box = document.getElementById('hero-telemetry-box');
+      box.innerHTML = telemetrySnapshots[telemetryIndex];
+      showToast('Updated live security posture telemetry.');
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE CLI & MINI-CTF EASTER EGG
+    // =========================================================================
+    const cliForm = document.getElementById('cli-form');
+    const cliInput = document.getElementById('cli-input');
+    const cliOutput = document.getElementById('cli-output');
+
+    // Encoded CTF Flag: FSSM{f4il_cl0s3d_h4rdw4r3_cr7pt0_omaro101}
+    const ENCODED_HEX_FLAG = '4653534d7b6634696c5f636c307333645f68347264773472335f6372377074305f6f6d61726f3130317d';
+
+    function appendCliLine(html, isCommand = false) {
+      const div = document.createElement('div');
+      if (isCommand) {
+        div.innerHTML = `<span class="text-draculaGreen">guest@omaro-101:~$</span> <span class="text-white">${escapeHtml(html)}</span>`;
+      } else {
+        div.innerHTML = html;
+      }
+      cliOutput.appendChild(div);
+      cliOutput.scrollTop = cliOutput.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function hexToAscii(hexStr) {
+      const clean = hexStr.replace(/\s+/g, '');
+      if (!/^[0-9a-fA-F]+$/.test(clean) || clean.length % 2 !== 0) {
+        return null;
+      }
+      let out = '';
+      for (let i = 0; i < clean.length; i += 2) {
+        out += String.fromCharCode(parseInt(clean.substr(i, 2), 16));
+      }
+      return out;
+    }
+
+    function processCommand(rawCmd) {
+      const trimmed = rawCmd.trim();
+      if (!trimmed) return;
+
+      appendCliLine(trimmed, true);
+      const parts = trimmed.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ');
+
+      switch (cmd) {
+        case 'help':
+          appendCliLine(`
+            <div class="pl-2 border-l-2 border-draculaPurple/60 space-y-1 text-xs sm:text-sm">
+              <div><span class="text-draculaCyan font-semibold">whoami</span>     — Display Omar Bel-housseine's academic &amp; security profile</div>
+              <div><span class="text-draculaCyan font-semibold">projects</span>   — List core hardware, cryptography &amp; defensive engineering builds</div>
+              <div><span class="text-draculaCyan font-semibold">skills</span>     — Inspect technical arsenal (IDS/IPS, GNS3, C++, Python, ESP32)</div>
+              <div><span class="text-draculaCyan font-semibold">club</span>       — View FSSM Cybersecurity Club &amp; CTF leadership details</div>
+              <div><span class="text-draculaCyan font-semibold">github</span>     — Print GitHub handle &amp; open repository link</div>
+              <div><span class="text-draculaPink font-semibold">flag</span>       — Inspect intercepted hex telemetry &amp; solve the CTF challenge</div>
+              <div><span class="text-draculaGreen font-semibold">decode &lt;hex&gt;</span> — Decode hexadecimal payload to ASCII</div>
+              <div><span class="text-draculaComment font-semibold">clear</span>      — Clear terminal buffer</div>
+            </div>
+          `);
+          break;
+
+        case 'whoami':
+          appendCliLine(`
+            <div class="text-slate-200">
+              <span class="text-draculaPurple font-bold">Omar Bel-housseine</span> (<span class="text-draculaCyan">omaro-101</span>)<br/>
+              Role: M1 Student in Cybersécurité et Défense des Infrastructures Numériques (CDIN)<br/>
+              Institution: Faculté des Sciences Semlalia Marrakech (FSSM), Université Cadi Ayyad<br/>
+              Location: Marrakech, Morocco (Originally from Kalaat M'Gouna / Dadès Valley)
+            </div>
+          `);
+          break;
+
+        case 'projects':
+          appendCliLine(`
+            <div class="space-y-1">
+              <div class="text-draculaPurple font-semibold">[1] ISO 14229 (UDS) Hardware Dongle &amp; Secure Diagnostic Activator (ESP32 + C++/WinUI 3)</div>
+              <div class="text-draculaCyan font-semibold">[2] Kerberos-Authenticated Encrypted Messaging System (ESP32-D + C++ + MIT KDC)</div>
+              <div class="text-draculaGreen font-semibold">[3] Cyberlab — Fail-Closed Python Security Audit Suite (github.com/omaro-101/Cyberlab)</div>
+              <div class="text-draculaYellow font-semibold">[4] IoT Datacenter Access Control &amp; Incident Response (ESP32, RFID, MQTTS, Node-RED)</div>
+              <div class="text-draculaPink font-semibold">[5] Secure File Management Web App (github.com/omaro-101/file-management-)</div>
+              <div class="text-draculaOrange font-semibold">[6] Trayl Dades &lt;=&gt; Kech (2D C++/SFML Custom-Engine Game)</div>
+            </div>
+          `);
+          break;
+
+        case 'skills':
+          appendCliLine(`
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div><span class="text-draculaPurple">[Governance &amp; Crypto]</span> Pentesting, Forensics, EBIOS RM, PSSI, NIST SP 800-61 R2, GnuPG, MIT Kerberos, ISO 14229 UDS</div>
+              <div><span class="text-draculaGreen">[Net &amp; SOC Labs]</span> pfSense CE 2.7.2 (Snort/Suricata), GNS3 (Cisco c7200/IOSvL2), iptables, OpenStack, OSSIM, Nagios, Velociraptor, AIDE</div>
+              <div><span class="text-draculaCyan">[Code &amp; Embedded]</span> Python, C, C++ (WinUI 3, SFML), Java, MySQL, Bash, LaTeX, ESP32/ESP32-CAM, MFRC522, MQTTS, Node-RED</div>
+            </div>
+          `);
+          break;
+
+        case 'club':
+          appendCliLine(`
+            <div class="p-2.5 rounded bg-surface border border-draculaGreen/40">
+              <span class="text-draculaGreen font-bold">FSSM Cybersecurity Club — Founding Organizer</span><br/>
+              Drafting governing statutes, building technical training tracks, and designing university CTF competitions across <span class="text-draculaCyan">OSINT, Digital Forensics, Steganography, and AI Security</span>.
+            </div>
+          `);
+          break;
+
+        case 'github':
+          appendCliLine(`
+            <div>
+              GitHub Profile: <a href="https://github.com/omaro-101" target="_blank" rel="noopener noreferrer" class="text-draculaCyan underline">https://github.com/omaro-101</a>
+            </div>
+          `);
+          break;
+
+        case 'flag':
+          appendCliLine(`
+            <div class="p-3 rounded-lg bg-surface border border-draculaPink/50 space-y-1.5">
+              <div class="text-draculaPink font-bold">[CTF INTERCEPT] Encrypted Hardware Token Challenge</div>
+              <div class="text-slate-300 text-xs">An ISO 14229 diagnostic frame captured the following hex-encoded payload:</div>
+              <div class="p-2 rounded bg-void font-mono text-xs text-draculaYellow break-all select-all">${ENCODED_HEX_FLAG}</div>
+              <div class="text-xs text-slate-400">Hint: Run <span class="text-draculaGreen font-semibold">decode ${ENCODED_HEX_FLAG}</span> to recover the flag!</div>
+            </div>
+          `);
+          break;
+
+        case 'decode':
+          if (!arg) {
+            appendCliLine(`<span class="text-draculaRed">[FAIL-CLOSED] Missing hex argument. Usage: decode &lt;hex_string&gt;</span>`);
+          } else {
+            const decoded = hexToAscii(arg);
+            if (!decoded) {
+              appendCliLine(`<span class="text-draculaRed">[FAIL-CLOSED] Invalid hexadecimal input rejected.</span>`);
+            } else {
+              const isFlag = decoded.startsWith('FSSM{');
+              appendCliLine(`
+                <div class="p-2.5 rounded bg-void border ${isFlag ? 'border-draculaGreen' : 'border-borderDark'}">
+                  <span class="text-draculaComment">Decoded ASCII:</span> <span class="text-draculaGreen font-bold">${escapeHtml(decoded)}</span>
+                  ${isFlag ? '<div class="text-xs text-draculaCyan mt-1">Access Granted! Challenge solved — fail-closed hardware cryptography verified.</div>' : ''}
+                </div>
+              `);
+            }
+          }
+          break;
+
+        case 'clear':
+          cliOutput.innerHTML = '';
+          break;
+
+        default:
+          appendCliLine(`<span class="text-draculaRed">[ACCESS DENIED — FAIL-CLOSED]</span> Unknown command '<span class="text-white">${escapeHtml(cmd)}</span>'. Type <span class="text-draculaGreen">help</span> for valid commands.`);
+      }
+    }
+
+    cliForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = cliInput.value;
+      cliInput.value = '';
+      processCommand(val);
+    });
+
+    function runQuickCommand(cmd) {
+      processCommand(cmd);
+      cliInput.focus();
+    }
+
+    function clearTerminal() {
+      cliOutput.innerHTML = '';
+      appendCliLine('<span class="text-draculaComment">Terminal buffer cleared. Type <span class="text-draculaGreen">help</span> for commands.</span>');
+    }
+
+    // =========================================================================
+    // 7. MODALS, CLIPBOARD, VCARD & MARKDOWN CV EXPORT
+    // =========================================================================
+    const projectModal = document.getElementById('project-modal');
+    const dossierModal = document.getElementById('dossier-modal');
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find(item => item.id === projectId);
+      if (!p) return;
+
+      document.getElementById('modal-category').textContent = p.categoryLabel.toUpperCase();
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-year').textContent = p.year;
+      document.getElementById('modal-desc').textContent = p.summary;
+
+      document.getElementById('modal-highlights').innerHTML = p.highlights
+        .map(h => `<li>${h}</li>`)
+        .join('');
+
+      document.getElementById('modal-tags').innerHTML = p.tags
+        .map(t => `<span class="px-2.5 py-1 rounded-md bg-void border border-borderDark text-draculaCyan">${t}</span>`)
+        .join('');
+
+      const repoContainer = document.getElementById('modal-repo-container');
+      if (p.repoUrl) {
+        repoContainer.innerHTML = `
+          <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-draculaGreen text-void font-mono text-xs font-bold hover:bg-draculaGreen/90 flex items-center gap-2">
+            <i class="fa-brands fa-github"></i>
+            <span>View Repository on GitHub</span>
+          </a>
+        `;
+      } else {
+        repoContainer.innerHTML = `
+          <span class="px-3 py-1.5 rounded-lg bg-void border border-borderDark font-mono text-xs text-slate-400">
+            <i class="fa-solid fa-shield-halved text-draculaPurple mr-1.5"></i>Hardware / Academic Research Prototype
+          </span>
+        `;
+      }
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    }
+
+    function openDossierModal() {
+      dossierModal.classList.remove('hidden');
+      dossierModal.classList.add('flex');
+    }
+
+    function closeDossierModal() {
+      dossierModal.classList.add('hidden');
+      dossierModal.classList.remove('flex');
+    }
+
+    // Close modals on backdrop click or Escape key
+    [projectModal, dossierModal].forEach(modal => {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeDossierModal();
+      }
+    });
+
+    // Safe clipboard helper using document.execCommand('copy') for iframe compatibility
+    function copyText(text, successMsg = 'Copied to clipboard!') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    // Generate & copy outreach brief
+    function copyFormattedMessage() {
+      const sender = document.getElementById('msg-sender').value.trim() || 'Prospective Collaborator';
+      const topic = document.getElementById('msg-topic').value;
+      const body = document.getElementById('msg-body').value.trim() || 'Hello Omar, I reviewed your cybersecurity & systems engineering portfolio (omaro-101) and would like to connect.';
+
+      const formatted = `[Outreach to Omar Bel-housseine (@omaro-101)]\nFrom: ${sender}\nSubject: ${topic}\n\n${body}`;
+      copyText(formatted, 'Formatted outreach brief copied to clipboard!');
+    }
+
+    // Download vCard (.vcf) with real verified details
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Bel-housseine;Omar;;;',
+        'FN:Omar Bel-housseine (omaro-101)',
+        'ORG:Faculté des Sciences Semlalia Marrakech (FSSM) - UCA',
+        'TITLE:Cybersecurity Engineer & Defensive Systems Architect (M1 CDIN)',
+        'ADR;TYPE=HOME:;;Marrakech;Marrakech-Safi;;Morocco',
+        'URL:https://github.com/omaro-101',
+        'NOTE:M1 Cybersécurité et Défense des Infrastructures Numériques (CDIN) | Founding Organizer, FSSM Cybersecurity Club | Originally from Kalaat M\'Gouna (Dadès Valley).',
+        'END:VCARD'
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Omar_Bel-housseine_omaro-101.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Omar Bel-housseine contact (.vcf)');
+    }
+
+    // Markdown CV Summary generator
+    function getMarkdownCV() {
+      return `# Omar Bel-housseine (\`omaro-101\`)
+**Cybersecurity Engineer & Defensive Systems Architect**
+- **Location:** Marrakech, Morocco (Originally from Kalaat M'Gouna / Dadès Valley)
+- **GitHub:** https://github.com/omaro-101
+- **Status:** M1 Student in *Cybersécurité et Défense des Infrastructures Numériques (CDIN)* @ FSSM, Université Cadi Ayyad (UCA)
+
+## Summary
+Cybersecurity engineer and defensive systems architect focused on hardware-backed cryptographic authentication, fail-closed secure software engineering, and resilient network defense infrastructures.
+
+## Selected Engineering & Security Projects
+1. **ISO 14229 (UDS) Hardware Dongle & Secure Diagnostic Activator (Aug 2026)** — ESP32 firmware + C++/WinUI 3 host app enforcing node-locked hardware licensing, cryptographic challenge-response authentication, and anti-tamper diagnostic access.
+2. **Kerberos-Authenticated Encrypted Messaging System (Aug 2026)** — End-to-end encrypted client-server messaging prototype bridging an ESP32-D microcontroller with a C++ server on Ubuntu 24.04 authenticated via a live MIT Kerberos KDC.
+3. **Cyberlab — Fail-Closed Python Security Audit Suite (2026)** — Security auditing and remediation framework (\`github.com/omaro-101/Cyberlab\`) using Python \`unittest\` to detect and patch session isolation flaws, default-allow authorization bypasses, fail-open timeout exceptions, and mutable state leaks.
+4. **IoT Datacenter Access Control & Incident Response Prototype (2026)** — Multi-sensor physical security system using ESP32, MFRC522 RFID authentication, DHT11/gas/current/water sensors, MQTTS encrypted transport, and a real-time Node-RED incident dashboard.
+5. **Secure File Management Web Application (2026)** — Role-based encrypted file storage and access control web app (\`github.com/omaro-101/file-management-\`) built with Python and MySQL.
+6. **Trayl Dades <=> Kech (2026)** — Custom-engine 2D side-scrolling platformer built from scratch in C++ and SFML featuring frame-rate-independent physics and custom collision detection.
+
+## Technical Arsenal
+- **Defensive Security & Governance:** Penetration Testing, Digital Forensics, EBIOS RM, PSSI, NIST SP 800-61 R2, GnuPG, MIT Kerberos, ISO 14229 (UDS).
+- **Network & Virtualization Labs:** pfSense CE 2.7.2 (Snort/Suricata IDS/IPS), GNS3 (Cisco c7200, IOSvL2), Netfilter/iptables, OpenStack/MicroStack, OSSIM, Nagios, Velociraptor, AIDE, VMware Workstation.
+- **Languages & Systems:** Python, C, C++ (WinUI 3, Windows App SDK, SFML), Java, SQL (MySQL), LaTeX, Bash.
+- **Embedded & IoT:** ESP32 / ESP32-CAM, Arduino Uno, MFRC522 RFID, MQTTS, Node-RED.
+- **Environments:** Debian 13, Ubuntu 24.04, Kali Linux, Windows 11.
+
+## Education & Leadership
+- **Master's in Cybersécurité et Défense des Infrastructures Numériques (CDIN)** — FSSM, Université Cadi Ayyad (2026 – Present)
+- **Founding Organizer — FSSM Cybersecurity Club** — Drafting governing statutes, structuring technical tracks, and organizing university CTF competitions (OSINT, Forensics, Steganography, AI Security).
+- **Licence in Computer Science (Cybersecurity Specialization)** — FSSM, Université Cadi Ayyad (Graduated 2026)
+
+## Languages
+- **English:** Fluent
+- **French:** Fluent
+- **German:** Conversational (A2+)
+`;
+    }
+
+    function copyDossierMarkdown() {
+      copyText(getMarkdownCV(), 'Markdown CV summary copied to clipboard!');
+    }
+
+    function downloadMarkdownCV() {
+      const blob = new Blob([getMarkdownCV()], { type: 'text/markdown' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Omar_Bel-housseine_CV_Summary.md';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Omar_Bel-housseine_CV_Summary.md');
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Initialize initial views on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProjects('all');
+      renderArsenal('all');
+    });
+  </script>
+</body>
+</html>
